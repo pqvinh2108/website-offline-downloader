@@ -1,3 +1,9 @@
 @model List<Website>
 @{ViewData["Title"]="Thư viện website";}
-<section><form class="d-flex gap-2 mb-4" method="get"><input class="form-control" name="q" value="@Context.Request.Query["q"]" placeholder="Tìm tên miền hoặc URL" aria-label="Tìm website"><button class="btn btn-primary">Tìm</button></form><partial name="_List" model="Model"/></section>
+<section class="listing">
+<header><h2>Bản lưu <em>@Model.Count</em></h2>
+<form method="get" class="search">
+<svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" value="@Context.Request.Query["q"]" placeholder="Tìm theo tên miền hoặc URL" aria-label="Tìm website"><button class="btn btn-primary">Tìm</button>
+</form></header>
+<partial name="_List" model="Model"/>
+</section>

@@ -1,8 +1,11 @@
 @model Limits
 @{ViewData["Title"]="Cài đặt";}
-<section><h2>Giới hạn cho lần tải mới</h2><form asp-action="Settings" method="post"><div asp-validation-summary="All" class="text-danger"></div>
-<label>Trang HTML · 1–200<input class="form-control" asp-for="Pages" min="1" max="200" required></label>
-<label>Tài nguyên · 1–2000<input class="form-control" asp-for="Assets" min="1" max="2000" required></label>
-<label>Dung lượng (MiB) · 1–250<input class="form-control" asp-for="MiB" min="1" max="250" required></label>
-<label>Thời gian mỗi yêu cầu (giây) · 1–30<input class="form-control" asp-for="Seconds" min="1" max="30" required></label>
-<button class="btn btn-primary">Lưu cài đặt</button></form></section>
+<div class="split"><section><h2>Giới hạn tải xuống</h2><p>Áp dụng cho các lần tải mới. Tác vụ đang chạy giữ nguyên cấu hình.</p>
+<form asp-action="Settings" method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<label class="setting"><span>Số trang HTML<small>Bao gồm trang gốc · 1–200</small></span><input class="form-control" asp-for="Pages" min="1" max="200" required></label>
+<label class="setting"><span>Số tài nguyên<small>CSS, JavaScript, hình ảnh và font · 1–2000</small></span><input class="form-control" asp-for="Assets" min="1" max="2000" required></label>
+<label class="setting"><span>Dung lượng (MiB)<small>Tổng dung lượng mỗi bản lưu · 1–250</small></span><input class="form-control" asp-for="MiB" min="1" max="250" required></label>
+<label class="setting"><span>Thời gian chờ (giây)<small>Giới hạn cho từng yêu cầu · 1–30</small></span><input class="form-control" asp-for="Seconds" min="1" max="30" required></label>
+<button class="btn btn-primary mt-4">Lưu cài đặt</button></form></section>
+<div class="note"><span class="tile disk"><svg class="ico" aria-hidden="true"><use href="#i-disk"/></svg></span><h2>Quản lý dung lượng</h2><p>Khi đạt giới hạn, WebVault giữ các tệp đã tải được và thông báo ở trang chi tiết.</p>
+<a asp-action="Library">Mở thư viện <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>

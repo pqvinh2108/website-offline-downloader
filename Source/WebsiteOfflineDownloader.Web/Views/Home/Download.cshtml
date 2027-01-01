@@ -1,6 +1,24 @@
-@{ViewData["Title"]="Tải website";}
-<section><form asp-action="Download" method="post"><div asp-validation-summary="All" class="text-danger"></div>
-<label>Địa chỉ website<input required class="form-control" type="url" name="url" maxlength="2048" placeholder="https://example.org/" value="@ViewBag.Url"></label>
-<label>Độ sâu<select name="depth" class="form-select"><option value="2">Trang gốc và hai cấp con</option><option value="1">Trang gốc và một cấp con</option><option value="0">Chỉ trang gốc</option></select></label>
-<p>Chỉ tải website tĩnh công khai. Mỗi lần tải tạo một bản lưu riêng.</p>
-<button class="btn btn-primary">Bắt đầu tải ↓</button></form></section>
+@{
+    ViewData["Title"]="Tải website";
+    var url = ViewBag.Url as string ?? Context.Request.Query["url"].ToString();
+}
+<div class="split">
+<section>
+<h2>Thiết lập bản tải</h2>
+<p>Mỗi lần tải sẽ tạo một bản lưu riêng trong thư viện.</p>
+<form asp-action="Download" method="post">
+<div asp-validation-summary="All" class="text-danger"></div>
+<label>Địa chỉ website<input required class="form-control" type="url" name="url" maxlength="2048" placeholder="https://example.org/" value="@url"></label>
+<fieldset><legend>Độ sâu tải</legend>
+@foreach(var level in new[]{(0,"Chỉ trang gốc","Lưu đúng trang bạn đã nhập."),(1,"Thêm một cấp con","Bao gồm các trang liên kết trực tiếp từ trang gốc."),(2,"Thêm hai cấp con","Duyệt tiếp các liên kết từ trang cấp 1.")}){
+<label class="choice"><input type="radio" name="depth" value="@level.Item1" checked="@(level.Item1==2)">
+<span>@level.Item2<small>@level.Item3</small></span><em>Cấp @level.Item1</em></label>
+}
+</fieldset>
+<button class="btn btn-primary mt-3"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Bắt đầu tải</button>
+</form>
+</section>
+<div class="note"><span class="tile globe"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><h2>Trước khi tải</h2>
+<p>Chọn một website công khai mà bạn có quyền lưu. WebVault chỉ duyệt trang con cùng tên miền và tuân thủ robots.txt.</p>
+<p>Trang cần đăng nhập hoặc chạy JavaScript có thể hiển thị thiếu nội dung.</p>
+<a asp-action="Settings">Điều chỉnh giới hạn <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>

@@ -1,11 +1,26 @@
 @model Website
 @{ViewData["Title"]="Chi tiết website";}
-<section><header><h2>@Model.Domain</h2><span class="tag @Model.Status">@Model.Status</span></header>
-<p>@Model.OriginalUrl</p><p>Cấp @Model.Depth · @Model.TotalPages trang · @Model.TotalCss CSS · @Model.TotalJavaScript JS · @Model.TotalImages ảnh · @Model.TotalSizeBytes byte</p>
-<p>@Model.Job.DuplicateCount trùng · @Model.Job.ErrorCount lỗi @Model.Job.ErrorSummary</p>
-@if(Model.Active){<a asp-action="Progress" asp-route-id="@Model.Id">Theo dõi tải →</a>}
-else{
-@if(Model.Files.Any(f=>f.LocalPath=="index.html")){<h2>Xem ngoại tuyến</h2><p>Bản xem tĩnh đã tắt JavaScript và biểu mẫu để bảo vệ ứng dụng.</p><iframe title="Bản lưu" sandbox src="/preview/@Model.Id/index.html"></iframe>}
-<details><summary>Danh sách tệp (@Model.Files.Count)</summary>@foreach(var f in Model.Files){<p>@f.LocalPath · @f.FileSizeBytes byte</p>}</details>
-<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="delete"><button class="btn btn-outline-danger">Xóa bản lưu</button></form>}
+<section>
+<header><h2>@Model.Domain</h2><partial name="_Status" model="Model.Status"/></header>
+<p>@Model.OriginalUrl</p>
+<div class="facts">
+@foreach(var item in new[]{("Độ sâu","Cấp "+Model.Depth),("Trang HTML",Model.TotalPages.ToString()),("CSS",Model.TotalCss.ToString()),("JavaScript",Model.TotalJavaScript.ToString()),("Hình ảnh",Model.TotalImages.ToString()),("Dung lượng",Model.TotalSizeBytes.ToString("N0")+" byte")}){
+<div><small>@item.Item1</small><b>@item.Item2</b></div>}
+</div>
+@if(Model.Job.ErrorCount>0){
+<div class="warning"><b>@Model.Job.ErrorCount lỗi</b> · @Model.Job.ErrorSummary
+@if(Model.Status=="Failed"){<a asp-action="Download" asp-route-url="@Model.OriginalUrl">Thử lại <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>}
+</div>}
+@if(Model.Active){<a asp-action="Progress" asp-route-id="@Model.Id">Theo dõi tải <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>}
 </section>
+@if(!Model.Active){
+@if(Model.Files.Any(f=>f.LocalPath=="index.html")){
+<section class="viewer">
+<header><h2>Xem ngoại tuyến</h2><button type="button" id="expand" class="btn btn-light"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg> <span>Phóng to</span></button></header>
+<p>Bản xem tĩnh · JavaScript và biểu mẫu đã tắt để bảo vệ ứng dụng.</p>
+<iframe title="Bản lưu" sandbox src="/preview/@Model.Id/index.html"></iframe></section>}
+<section>
+<details><summary>Danh sách tệp (@Model.Files.Count) · @Model.Job.DuplicateCount liên kết trùng</summary>
+@foreach(var f in Model.Files){<div class="file"><b>@f.LocalPath</b><small>@f.FileSizeBytes.ToString("N0") byte</small></div>}</details>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="delete"><button class="btn btn-outline-danger"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Xóa bản lưu</button></form>
+</section>}

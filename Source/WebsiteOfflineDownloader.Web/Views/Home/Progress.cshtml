@@ -1,8 +1,13 @@
 @model Website
 @{ViewData["Title"]="Tiến trình tải";}
 <section>
-@if(Model==null){<p>Chưa có tác vụ.</p>}
-else{<h2>@Model.Domain</h2><div id="poll" data-url="@Url.Action("Status",new{id=Model.Id})" aria-live="polite">
-<b>@Model.Status</b><progress max="100" value="@((int)Model.Job.ProgressPercent)"></progress><p>Đang cập nhật tiến trình…</p><small></small></div>
-@if(Model.Active){<form asp-action="Cancel" asp-route-id="@Model.Id" method="post"><button class="btn btn-outline-danger">Hủy tải</button></form>}
-<a asp-action="Details" asp-route-id="@Model.Id">Xem chi tiết →</a>}</section>
+@if(Model==null){<div class="empty"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg><h2>Chưa có tác vụ</h2><a asp-action="Download">Tải website đầu tiên <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>}
+else{
+<header><h2>@Model.Domain</h2><partial name="_Status" model="Model.Status"/></header>
+@if(Model.Active){
+<div id="poll" data-url="@Url.Action("Status",new{id=Model.Id})" aria-live="polite">
+<b>Đang cập nhật…</b><progress max="100" aria-label="Tiến độ" value="@((int)Model.Job.ProgressPercent)"></progress><p></p><small></small></div>
+<form asp-action="Cancel" asp-route-id="@Model.Id" method="post"><button class="btn btn-outline-danger">Hủy tải</button></form>
+}else{<p>Tác vụ gần nhất · @Model.TotalPages trang · @Model.TotalFiles tệp</p>}
+<a asp-action="Details" asp-route-id="@Model.Id">Xem chi tiết <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+}</section>

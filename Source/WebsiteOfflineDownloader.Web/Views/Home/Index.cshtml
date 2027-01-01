@@ -1,9 +1,21 @@
 @model List<Website>
-@{ViewData["Title"]="Tổng quan";}
-<div class="stats">
-@foreach(var card in new[]{("Lượt tải",Model.Count.ToString()),("Trang HTML",Model.Sum(x=>x.TotalPages).ToString()),("Tệp đã lưu",Model.Sum(x=>x.TotalFiles).ToString()),("Dung lượng",(Model.Sum(x=>x.TotalSizeBytes)/1048576d).ToString("N2")+" MiB")})
-{<article><small>@card.Item1</small><strong>@card.Item2</strong></article>}
+@{ ViewData["Title"]="Tổng quan"; }
+<div class="hero">
+    <img src="~/images/archive.svg" alt="">
+    <h2>Lưu website ngoại tuyến</h2>
+    <p>Tải trang web và tài nguyên để đọc lại khi không có Internet.</p>
+    <form asp-action="Download" method="get" class="quick">
+        <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><input aria-label="Địa chỉ website" name="url" type="url" maxlength="2048" placeholder="Dán đường dẫn https://..." required>
+        <button class="btn">Tiếp tục <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </form>
 </div>
-<section><header><h2>Hoạt động gần đây</h2><a asp-action="Library">Xem tất cả →</a></header>
-<partial name="_List" model="Model.Take(6).ToList()" /></section>
-<small data-db-ready="@(ViewBag.Ready==true?"yes":"no")">SQLite · @(ViewBag.Ready==true?"Đã kết nối":"Chưa kết nối")</small>
+<div class="stats">
+    <article><span class="tile globe"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><div><small>Lượt tải</small><strong>@Model.Count</strong></div></article>
+    <article><span class="tile page"><svg class="ico" aria-hidden="true"><use href="#i-page"/></svg></span><div><small>Trang HTML</small><strong>@Model.Sum(s=>s.TotalPages)</strong></div></article>
+    <article><span class="tile box"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span><div><small>Tệp đã lưu</small><strong>@Model.Sum(s=>s.TotalFiles)</strong></div></article>
+    <article><span class="tile disk"><svg class="ico" aria-hidden="true"><use href="#i-disk"/></svg></span><div><small>Dung lượng</small><strong>@((Model.Sum(s=>s.TotalSizeBytes)/1048576d).ToString("N2")) <em>MiB</em></strong></div></article>
+</div>
+<section class="listing">
+    <header><h2>Hoạt động gần đây</h2><a asp-action="Library">Xem tất cả <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></header>
+    <partial name="_List" model="Model.Take(6).ToList()" />
+</section>

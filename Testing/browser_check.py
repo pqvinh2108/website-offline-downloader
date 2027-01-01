@@ -60,7 +60,7 @@ with tempfile.TemporaryDirectory() as tmp:
             submit('https://books.toscrape.com/')
             page.click('form button')
             page.wait_for_url('**/Details/*',timeout=30000)
-            assert page.locator('.tag').inner_text()=='Cancelled'
+            assert page.locator('.tag').get_attribute('title')=='Cancelled'
             print('cancel OK')
             submit('https://books.toscrape.com/')
             page.wait_for_url('**/Details/*',timeout=150000)

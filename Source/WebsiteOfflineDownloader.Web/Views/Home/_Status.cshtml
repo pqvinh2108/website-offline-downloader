@@ -1,0 +1,6 @@
+@model string
+@{var text = Model switch {
+    "Completed"=>"Hoàn thành", "Partial"=>"Một phần", "Failed"=>"Thất bại", "Cancelled"=>"Đã hủy",
+    "Interrupted"=>"Gián đoạn","Running"=>"Đang tải","Queued"=>"Chờ tải", _=>Model
+};}
+<span class="tag @Model" title="@Model">@text</span>
