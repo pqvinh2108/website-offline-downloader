@@ -38,7 +38,7 @@ Mở [Dashboard](http://127.0.0.1:5000). Dừng bằng Ctrl+C. Ứng dụng tự
 ## Dùng thử
 
 1. Vào Cài đặt và chọn giới hạn. Khi demo nhanh, dùng 3 trang, 8 tài nguyên, 20 MiB và 15 giây mỗi yêu cầu.
-2. Vào Tải website, nhập https://example.org/ hoặc một website tĩnh bạn có quyền tải. Chọn 0 cho riêng trang gốc, 1 hoặc 2 cho các trang con.
+2. Vào Tải website, nhập https://example.org/ hoặc một website tĩnh bạn có quyền tải. Chọn 0 cho riêng trang gốc, 1 đến 10 cho các cấp con (mặc định 2).
 3. Xem tiến trình cập nhật mỗi 1,5 giây. Phần trăm là ước tính theo hai bước tải trang và tài nguyên. Có thể hủy. Kết quả Partial cho biết còn lỗi hoặc gặp giới hạn.
 4. Vào Thư viện, tìm theo URL và mở Chi tiết. Thử điều hướng trong khung xem. Bản lưu đã tải đủ dùng được khi máy chủ mất Internet, miễn là Web vẫn chạy và máy khách giữ kết nối LAN.
 5. Xóa bản lưu khi cần. Thao tác có xác nhận, xóa cả thư mục và metadata. Mỗi lần tải có mã riêng.

@@ -9,12 +9,14 @@
 <form asp-action="Download" method="post">
 <div asp-validation-summary="All" class="text-danger"></div>
 <label>Địa chỉ website<input required class="form-control" type="url" name="url" maxlength="2048" placeholder="https://example.org/" value="@url"></label>
-<fieldset><legend>Độ sâu tải</legend>
-@foreach(var level in new[]{(0,"Chỉ trang gốc","Lưu đúng trang bạn đã nhập."),(1,"Thêm một cấp con","Bao gồm các trang liên kết trực tiếp từ trang gốc."),(2,"Thêm hai cấp con","Duyệt tiếp các liên kết từ trang cấp 1.")}){
-<label class="choice"><input type="radio" name="depth" value="@level.Item1" checked="@(level.Item1==2)">
-<span>@level.Item2<small>@level.Item3</small></span><em>Cấp @level.Item1</em></label>
+<label for="depth">Độ sâu tải</label>
+<select id="depth" name="depth" class="form-select">
+@for (var level = 0; level <= 10; level++)
+{
+    <option value="@level" selected="@(level == 2)">@(level == 0 ? "Cấp 0 – Chỉ trang gốc" : $"Cấp {level} – Trang gốc và tối đa {level} cấp con")</option>
 }
-</fieldset>
+</select>
+<small>Mỗi cấp tương ứng một lần theo liên kết. Quá trình tải có thể dừng sớm khi đạt giới hạn số trang hoặc dung lượng.</small>
 <button class="btn btn-primary mt-3"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Bắt đầu tải</button>
 </form>
 </section>

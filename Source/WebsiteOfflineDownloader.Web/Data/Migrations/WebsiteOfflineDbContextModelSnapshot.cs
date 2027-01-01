@@ -74,7 +74,7 @@ namespace WebsiteOfflineDownloader.Web.Data.Migrations
 
                     b.ToTable("CrawlJobs", t =>
                         {
-                            t.HasCheckConstraint("CK_Jobs", "Status IN ('Queued','Running','Completed','Partial','Failed','Cancelled','Interrupted') AND Depth BETWEEN 0 AND 2 AND CancelRequested IN (0,1) AND ProgressPercent BETWEEN 0 AND 100 AND min(DiscoveredPages,DownloadedPages,DuplicateCount,ErrorCount)>=0");
+                            t.HasCheckConstraint("CK_Jobs", "Status IN ('Queued','Running','Completed','Partial','Failed','Cancelled','Interrupted') AND Depth BETWEEN 0 AND 10 AND CancelRequested IN (0,1) AND ProgressPercent BETWEEN 0 AND 100 AND min(DiscoveredPages,DownloadedPages,DuplicateCount,ErrorCount)>=0");
                         });
                 });
 
@@ -187,7 +187,7 @@ namespace WebsiteOfflineDownloader.Web.Data.Migrations
 
                     b.ToTable("Websites", t =>
                         {
-                            t.HasCheckConstraint("CK_Websites", "Status IN ('Queued','Running','Completed','Partial','Failed','Cancelled','Interrupted') AND Depth BETWEEN 0 AND 2 AND length(OriginalUrl) BETWEEN 1 AND 2048 AND length(LocalPath) BETWEEN 1 AND 1024 AND min(TotalPages,TotalFiles,TotalCss,TotalJavaScript,TotalImages,TotalSizeBytes)>=0");
+                            t.HasCheckConstraint("CK_Websites", "Status IN ('Queued','Running','Completed','Partial','Failed','Cancelled','Interrupted') AND Depth BETWEEN 0 AND 10 AND length(OriginalUrl) BETWEEN 1 AND 2048 AND length(LocalPath) BETWEEN 1 AND 1024 AND min(TotalPages,TotalFiles,TotalCss,TotalJavaScript,TotalImages,TotalSizeBytes)>=0");
                         });
                 });
 

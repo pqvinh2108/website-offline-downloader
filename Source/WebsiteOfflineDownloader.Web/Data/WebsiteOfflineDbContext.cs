@@ -14,7 +14,7 @@ public sealed class WebsiteOfflineDbContext(DbContextOptions<WebsiteOfflineDbCon
         DownloadedFiles.AnyAsync(f => f.WebsiteId == id && f.LocalPath == name && f.Status == "Downloaded", ct);
     protected override void OnModelCreating(ModelBuilder model)
     {
-        const string status = "Status IN ('Queued','Running','Completed','Partial','Failed','Cancelled','Interrupted') AND Depth BETWEEN 0 AND 2";
+        const string status = "Status IN ('Queued','Running','Completed','Partial','Failed','Cancelled','Interrupted') AND Depth BETWEEN 0 AND 10";
         var sites = model.Entity<Website>();
         sites.HasIndex(s => s.LocalPath).IsUnique();
         sites.HasIndex(s => s.Domain);

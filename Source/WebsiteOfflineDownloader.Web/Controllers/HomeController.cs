@@ -19,7 +19,7 @@ public sealed class HomeController(WebsiteOfflineDbContext db, Library library, 
     public async Task<IActionResult> Download(string? url, int depth)
     {
         ViewBag.Url = url;
-        if (!ModelState.IsValid || depth is < 0 or > 2) ModelState.AddModelError("", "Độ sâu phải từ 0 đến 2.");
+        if (!ModelState.IsValid || depth is < 0 or > 10) ModelState.AddModelError("", "Độ sâu phải từ 0 đến 10.");
         else try
             {
                 var uri = Policy.Url(url ?? "");
