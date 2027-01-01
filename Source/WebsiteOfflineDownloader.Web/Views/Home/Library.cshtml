@@ -1,0 +1,3 @@
+@model List<Website>
+@{ViewData["Title"]="Thư viện website";}
+<section><form class="d-flex gap-2 mb-4" method="get"><input class="form-control" name="q" value="@Context.Request.Query["q"]" placeholder="Tìm tên miền hoặc URL" aria-label="Tìm website"><button class="btn btn-primary">Tìm</button></form><partial name="_List" model="Model"/></section>

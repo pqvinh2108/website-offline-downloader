@@ -1,0 +1,8 @@
+@model Website
+@{ViewData["Title"]="Tiến trình tải";}
+<section>
+@if(Model==null){<p>Chưa có tác vụ.</p>}
+else{<h2>@Model.Domain</h2><div id="poll" data-url="@Url.Action("Status",new{id=Model.Id})" aria-live="polite">
+<b>@Model.Status</b><progress max="100" value="@((int)Model.Job.ProgressPercent)"></progress><p>Đang cập nhật tiến trình…</p><small></small></div>
+@if(Model.Active){<form asp-action="Cancel" asp-route-id="@Model.Id" method="post"><button class="btn btn-outline-danger">Hủy tải</button></form>}
+<a asp-action="Details" asp-route-id="@Model.Id">Xem chi tiết →</a>}</section>

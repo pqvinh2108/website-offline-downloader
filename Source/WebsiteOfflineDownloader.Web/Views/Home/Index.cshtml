@@ -1,0 +1,9 @@
+@model List<Website>
+@{ViewData["Title"]="Tổng quan";}
+<div class="stats">
+@foreach(var card in new[]{("Lượt tải",Model.Count.ToString()),("Trang HTML",Model.Sum(x=>x.TotalPages).ToString()),("Tệp đã lưu",Model.Sum(x=>x.TotalFiles).ToString()),("Dung lượng",(Model.Sum(x=>x.TotalSizeBytes)/1048576d).ToString("N2")+" MiB")})
+{<article><small>@card.Item1</small><strong>@card.Item2</strong></article>}
+</div>
+<section><header><h2>Hoạt động gần đây</h2><a asp-action="Library">Xem tất cả →</a></header>
+<partial name="_List" model="Model.Take(6).ToList()" /></section>
+<small data-db-ready="@(ViewBag.Ready==true?"yes":"no")">SQLite · @(ViewBag.Ready==true?"Đã kết nối":"Chưa kết nối")</small>

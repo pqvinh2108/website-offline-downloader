@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebsiteOfflineDownloader.Web", "WebsiteOfflineDownloader.Web\WebsiteOfflineDownloader.Web.csproj", "{A7A43387-03CE-421F-BD04-A61B5586B75E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebsiteOfflineDownloader.Core", "WebsiteOfflineDownloader.Core\WebsiteOfflineDownloader.Core.csproj", "{3A764797-4EC9-40E7-A037-4CE5DEE7BCB2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebsiteOfflineDownloader.Tests", "WebsiteOfflineDownloader.Tests\WebsiteOfflineDownloader.Tests.csproj", "{B77916BD-35AE-40F2-B58C-FC93D09B0024}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A7A43387-03CE-421F-BD04-A61B5586B75E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7A43387-03CE-421F-BD04-A61B5586B75E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7A43387-03CE-421F-BD04-A61B5586B75E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7A43387-03CE-421F-BD04-A61B5586B75E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A764797-4EC9-40E7-A037-4CE5DEE7BCB2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A764797-4EC9-40E7-A037-4CE5DEE7BCB2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A764797-4EC9-40E7-A037-4CE5DEE7BCB2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A764797-4EC9-40E7-A037-4CE5DEE7BCB2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B77916BD-35AE-40F2-B58C-FC93D09B0024}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B77916BD-35AE-40F2-B58C-FC93D09B0024}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B77916BD-35AE-40F2-B58C-FC93D09B0024}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B77916BD-35AE-40F2-B58C-FC93D09B0024}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

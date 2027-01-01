@@ -1,0 +1,5 @@
+@model List<Website>
+@if(Model.Count==0){<div class="empty">Chưa có website phù hợp. <a asp-action="Download">Tải website mới</a></div>}
+else{<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Website</th><th>Trạng thái</th><th>Trang</th><th>Dung lượng</th><th></th></tr></thead><tbody>
+@foreach(var s in Model){<tr><td><b>@s.Domain</b><small>@s.CreatedAtUtc.ToString("dd/MM/yyyy HH:mm") UTC</small></td><td><span class="tag @s.Status">@s.Status</span></td><td>@s.TotalPages</td><td>@((s.TotalSizeBytes/1048576d).ToString("N2")) MiB</td><td><a asp-action="@(s.Active?"Progress":"Details")" asp-route-id="@s.Id">@(s.Active?"Theo dõi":"Chi tiết") →</a></td></tr>}
+</tbody></table></div>}

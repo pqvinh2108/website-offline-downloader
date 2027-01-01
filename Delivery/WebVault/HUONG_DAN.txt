@@ -1,0 +1,10 @@
+WEBVAULT | Windows + ASP.NET Core Runtime 8
+
+Giải nén toàn bộ ZIP vào thư mục có quyền ghi. Giữ nguyên cấu trúc thư mục.
+Chạy Start.cmd và mở http://127.0.0.1:5000. Dừng bằng Ctrl+C.
+Để dùng mạng LAN tin cậy, chạy .\Start.cmd LAN trong PowerShell. Chỉ mở cổng 5000 cho mạng riêng.
+Máy khách mở http://<IPv4 máy chủ>:5000. Không cần cài phần mềm trên máy khách.
+Ứng dụng không yêu cầu đăng nhập. Thiết bị kết nối được có thể xem và xóa bản lưu.
+Chỉ chạy một phiên trên mỗi thư mục. Dữ liệu tạo trong Database, DownloadedWebsites và .local.
+Thử Tải website với https://example.org/ ở cấp 0, sau đó vào Thư viện mở bản lưu.
+Không mở trực tiếp các file HTML tải về. Dùng khung xem trong ứng dụng.
